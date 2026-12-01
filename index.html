@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flow Past a Cylinder: Reynolds Number Explorer</title>
+<title>Flow Past a Cylinder: Reynolds Number and Vortex Shedding Explorer</title>
 <style>
 :root{--bg:#f4f6f8;--fg:#15202b;--mut:#5b6876;--card:#fff;--line:#d6dce3;--acc:#0a6cc4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1319;--fg:#e6edf3;--mut:#9aa7b4;--card:#16202a;--line:#27333f;--acc:#5ab0ff;color-scheme:dark}}
@@ -13,7 +13,7 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1rem;margin:0 0 8px}
 .sub{color:var(--mut);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
-.big{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.big{font-size:1.25rem;font-variant-nums:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
 button,select,input[type=number]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
@@ -33,10 +33,72 @@ canvas{width:100%;display:block;border-radius:8px;background:#0b1620}
 .note{color:var(--mut);font-size:.85rem}
 #warn{color:#c2410c;font-size:.85rem;margin-top:6px}
 .th .eq{margin-bottom:8px}.th details{border-top:1px solid var(--line);padding:8px 0}.th summary{cursor:pointer;font-weight:600}.th p{margin:6px 0 0;color:var(--mut)}
-.rg{display:grid;gap:8px}.rg div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}.rg div:hover{border-color:var(--acc)}.rg div.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.rg b{margin-right:8px}.rg small{color:var(--mut);font-size:.8rem}.rg p{margin:2px 0 0;color:var(--mut);font-size:.92rem}
+.rg{display:grid;gap:8px}.rg div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}.rg div:hover{border-color:var(--acc)}.rg div.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.rg small{display:block;color:var(--mut)}.rg p{margin:3px 0 0;color:var(--mut)}
 </style></head><body><main>
-<h1>Flow past a circular cylinder</h1>
-<p class="sub">Drag the Reynolds number slider and watch the wake, separation points, drag coefficient and surface pressure change.</p>
+<h1>Flow Past a Cylinder: A Reynolds Number and Vortex Shedding Explorer</h1>
+<p class="sub">
+Explore how Reynolds number influences flow behavior, drag, separation,
+and vortex shedding around a circular cylinder.
+</p>
+
+<section class="card">
+  <h2>Why Does Flow Past a Cylinder Matter?</h2>
+
+  <p>
+    Flow around cylindrical objects is a classic problem in fluid mechanics
+    with important applications in engineering, science, and everyday life.
+    As fluid flows around a cylinder, different flow patterns emerge
+    depending on the Reynolds number. These patterns influence drag forces,
+    structural vibrations, heat transfer, and energy losses in real systems.
+  </p>
+
+  <h3>Real-World Applications</h3>
+
+  <ul>
+    <li>
+      <strong>Bridge and Tower Design:</strong>
+      Wind flowing around bridge cables, towers, and chimneys can generate
+      periodic vortex shedding that may cause structural vibrations.
+    </li>
+
+    <li>
+      <strong>Offshore Engineering:</strong>
+      Ocean currents flowing around underwater pipelines and support columns
+      create oscillating forces that engineers must account for during design.
+    </li>
+
+    <li>
+      <strong>Aircraft and Automotive Engineering:</strong>
+      Understanding wake formation behind bluff-body components helps reduce
+      drag and improve efficiency.
+    </li>
+
+    <li>
+      <strong>Heat Exchangers:</strong>
+      Arrays of cylindrical tubes are widely used in power plants and
+      industrial heat exchangers, where flow behavior directly affects heat
+      transfer performance.
+    </li>
+
+    <li>
+      <strong>Weather and Environmental Flows:</strong>
+      Air moving around buildings, utility poles, and natural obstacles
+      exhibits many of the same flow features observed in cylinder flows.
+    </li>
+
+    <li>
+      <strong>Flow Measurement Devices:</strong>
+      Many vortex flow meters use predictable vortex shedding frequencies to
+      determine fluid velocity.
+    </li>
+  </ul>
+
+  <p>
+    Use the Reynolds Number Explorer below to observe how changing flow
+    conditions transition the flow from smooth, steady motion to the
+    alternating vortex patterns known as a <em>von Kármán vortex street</em>.
+  </p>
+</section>
 
 <section class="card">
 <label for="re">Reynolds number, Re = <b class="big" id="reV"></b></label>
@@ -63,122 +125,43 @@ canvas{width:100%;display:block;border-radius:8px;background:#0b1620}
 
 <section class="card th"><h2>Theory</h2>
 <div class="eq"><span>Re = ρUD / μ</span><span>St = fD / U</span><span>C<sub>D</sub> = F′ / (½ρU²D)</span><span>C<sub>p</sub> = (p − p<sub>∞</sub>) / (½ρU²)</span></div>
-<details open><summary>Reynolds number: the one parameter that matters</summary><p>Re compares inertial effects (the fluid wants to keep going straight) with viscous effects (the fluid sticks to the wall and drags its neighbours). At low Re viscosity smooths the flow and it stays attached. At high Re inertia dominates, so the flow separates and becomes unsteady. Two flows with the same Re look the same, so water in a tank can model air in a wind tunnel.</p></details>
-<details><summary>Boundary layer and separation</summary><p>Because fluid sticks to the wall (no-slip), a thin, slow-moving boundary layer forms, with thickness of order D·Re<sup>−1/2</sup> when laminar. Over the front half the pressure falls and pushes it along. Past about 90° the pressure rises again (an adverse gradient), and the slow fluid runs out of momentum, stalls and reverses. The separation point is where the wall shear stress reaches zero, and the flow peels off into a wake.</p></details>
-<details><summary>Pressure and d’Alembert’s paradox</summary><p>Ideal (frictionless) flow gives C<sub>p</sub> = 1 − 4 sin²θ, which is symmetric front to back, so the drag is exactly zero. Real flow never regains the rear pressure because the separated wake sits at low pressure. That front-to-back pressure difference is the drag. The dashed and solid curves in the pressure chart show the gap.</p></details>
-<details><summary>Drag</summary><p>Force per unit length is F′ = ½ρU²D·C<sub>D</sub>, made of friction drag (wall shear) and pressure drag (wake). Above Re of about 10³ pressure drag dominates, so a wider wake means a higher C<sub>D</sub>. At very low Re, C<sub>D</sub> ∝ 1/Re, so the force grows in proportion to speed instead of speed squared.</p></details>
-<details><summary>Vortex shedding and the Strouhal number</summary><p>Shedding starts near Re ≈ 47. The Strouhal number St = fD/U stays near 0.2 over a wide Re range, so the frequency is about f ≈ 0.2 U/D: faster flow or a thinner cylinder sheds faster. Each shed vortex alternates the side force at frequency f (and the drag at 2f), which can excite vibration if f matches a natural frequency of the structure.</p></details>
-<details><summary>The drag crisis</summary><p>Near Re ≈ 2×10⁵ to 5×10⁵ the boundary layer turns turbulent before it separates. Turbulent mixing brings fast fluid toward the wall, so the layer resists the adverse gradient longer. Separation moves from about 80° to about 120°, the wake narrows, rear pressure rises and C<sub>D</sub> falls from about 1.2 to about 0.3. Roughness (like golf-ball dimples) or free-stream turbulence trigger it at a lower Re.</p></details>
+<details open><summary>Reynolds number: the one parameter that matters</summary><p>Re compares inertial effects (the fluid wants to keep going straight) with viscous effects (the fluid sticks to the wall). It determines which flow structures are possible.</p></details>
+<details><summary>Boundary layer and separation</summary><p>Because fluid sticks to the wall (no-slip), a thin, slow-moving boundary layer forms. An adverse pressure gradient near the rear can reverse the flow and cause separation.</p></details>
+<details><summary>Pressure and d’Alembert’s paradox</summary><p>Ideal (frictionless) flow gives C<sub>p</sub> = 1 − 4 sin²θ, which is symmetric front to back, so the drag is exactly zero. Real viscous flow creates a wake and pressure drag.</p></details>
+<details><summary>Drag</summary><p>Force per unit length is F′ = ½ρU²D·C<sub>D</sub>, made of friction drag (wall shear) and pressure drag (wake). Above Re ≈ 10³, pressure drag generally dominates.</p></details>
+<details><summary>Vortex shedding and the Strouhal number</summary><p>Shedding starts near Re ≈ 47. The Strouhal number St = fD/U stays near 0.2 over a wide Re range, so the frequency is approximately f = StU/D.</p></details>
+<details><summary>The drag crisis</summary><p>Near Re ≈ 2×10⁵ to 5×10⁵, the boundary layer turns turbulent before it separates. Turbulent mixing delays separation, narrows the wake, and reduces drag sharply.</p></details>
 </section>
 <section class="card"><h2>Flow regimes <small style="font-weight:400;color:var(--mut)">(click one to jump to it; the current one is outlined)</small></h2><div class="rg" id="reglist"></div></section>
 
-<p class="note">The animated flow field is an illustrative schematic: tracer particles follow ideal (potential) flow plus an idealized wake model, not a CFD solution. C<sub>D</sub>, Strouhal number and separation angles are interpolated from approximate published experimental trends, and regime boundaries vary by source. Check them against your course textbook.</p>
+<p class="note">The animated flow field is an illustrative schematic: tracer particles follow ideal flow plus an idealized wake model, not a CFD solution. Coefficients are approximate for an idealized smooth cylinder.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id),L=Math.log10;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
 const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
-function interp(tab,x){if(x<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++)if(x<=tab[i][0]){const t=(L(x)-L(tab[i-1][0]))/(L(tab[i][0])-L(tab[i-1][0]));return Math.exp(lerp(Math.log(tab[i-1][1]),Math.log(tab[i][1]),t))}return tab[tab.length-1][1]}
+function interp(tab,x){if(x<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++)if(x<=tab[i][0]){const t=(L(x)-L(tab[i-1][0]))/(L(tab[i][0])-L(tab[i-1][0]));return Math.exp(lerp(Math.log(tab[i-1][1]),Math.log(tab[i][1]),t))}return tab.at(-1)[1]}
 const CD=[[.1,60],[1,10],[10,2.8],[100,1.3],[1e3,1.0],[1e4,1.15],[1e5,1.2],[2e5,1.2],[3e5,.55],[5e5,.3],[1e6,.35],[3.5e6,.6],[1e7,.7]];
 const SEP=[[5,180],[10,140],[40,118],[1e3,82],[2e5,82],[5e5,120],[3.5e6,112],[1e7,110]];
 function St(Re){if(Re<47)return{s:0,irr:false};if(Re<=200)return{s:.2663-1.019/Math.sqrt(Re),irr:false};if(Re<=2e5)return{s:.2,irr:false};if(Re<=5e5)return{s:.25,irr:true};return{s:.27,irr:false}}
-function regime(R){
-if(R<5)return["Creeping (Stokes) flow","Viscous forces dominate. The flow stays attached and is nearly symmetric front to back, with no wake."];
-if(R<47)return["Steady twin vortices","The flow separates and a pair of steady, counter-rotating eddies sits behind the cylinder. Their length grows roughly as L/D ≈ 0.055 Re."];
-if(R<200)return["Laminar vortex street","The wake turns unsteady. Vortices shed alternately from each side (Kármán vortex street) at a frequency set by the Strouhal number."];
-if(R<300)return["Wake transition to 3-D","The vortex street develops spanwise structure and becomes three-dimensional while shedding continues."];
-if(R<2e5)return["Subcritical: turbulent wake","The boundary layer is still laminar and separates near 80°. The wake is wide and turbulent, and C_D stays near 1.2."];
-if(R<5e5)return["Drag crisis (critical)","The boundary layer turns turbulent before separating, so separation moves aft, the wake narrows and C_D drops sharply. Shedding is irregular."];
-if(R<3.5e6)return["Supercritical","A turbulent boundary layer separates near 120°. The wake is narrow and drag is low (C_D about 0.3 to 0.5)."];
-return["Transcritical","Regular shedding returns with a turbulent boundary layer, and the drag coefficient recovers somewhat."]}
+function regime(R){if(R<5)return["Creeping (Stokes) flow","Viscous forces dominate. The flow stays attached and is nearly symmetric front to back, with no wake."];if(R<47)return["Steady twin vortices","The flow separates and a pair of steady, counter-rotating eddies sits behind the cylinder."];if(R<200)return["Laminar vortex street","The wake turns unsteady. Vortices shed alternately from each side (Kármán vortex street)."];if(R<300)return["Wake transition to 3-D","The vortex street develops spanwise structure and becomes three-dimensional."];if(R<2e5)return["Subcritical: turbulent wake","The boundary layer is laminar and separates near 80°. The wake is wide and turbulent."];if(R<5e5)return["Drag crisis (critical)","The boundary layer turns turbulent before separating. Separation moves aft and drag drops sharply."];if(R<3.5e6)return["Supercritical","A turbulent boundary layer separates near 120°. The wake is narrow and drag is low."];return["Transcritical","Regular shedding returns with a turbulent boundary layer."]}
 const dpr=Math.min(2,window.devicePixelRatio||1),BG="#0b1620";
 const flow=$("flow"),ov=$("ov"),cdC=$("cd"),cpC=$("cp"),fx=flow.getContext("2d"),ox=ov.getContext("2d");
 let Re=100,P={},V=[],t=0,paused=false;const DT=.06;
 const pts=Array.from({length:1300},()=>({x:-4+Math.random()*14,y:(Math.random()-.5)*6}));
-const REG=[
-[0,"Creeping (Stokes) flow","Re < 5","Viscosity dominates and inertia is negligible. The flow stays attached with no wake, and drag is nearly proportional to speed.",1],
-[5,"Steady twin vortices","5 to 47","The flow separates and two steady, counter-rotating eddies sit in the wake. Their length grows by about 0.055 D per unit of Re.",20],
-[47,"Laminar vortex street","47 to 200","The wake becomes unstable and sheds vortices alternately from each side. St rises from about 0.12 to 0.19.",100],
-[200,"3-D wake transition","200 to 300","The shed vortices develop spanwise waviness and the wake becomes three-dimensional, but shedding continues.",250],
-[300,"Subcritical","300 to 2×10⁵","The laminar boundary layer separates near 80°. The wake is wide and turbulent, with C<sub>D</sub> about 1.2 and St about 0.2.",1e4],
-[2e5,"Drag crisis (critical)","2×10⁵ to 5×10⁵","The boundary layer turns turbulent before separating. Separation moves aft, the wake narrows and C<sub>D</sub> falls to about 0.3.",3e5],
-[5e5,"Supercritical","5×10⁵ to 3.5×10⁶","A turbulent boundary layer separates near 120°. The wake is narrow, drag is low and shedding is weak and irregular.",1e6],
-[3.5e6,"Transcritical","above 3.5×10⁶","Regular shedding returns with a turbulent boundary layer, and C<sub>D</sub> recovers to about 0.6 to 0.7.",8e6]];
+const REG=[[0,"Creeping (Stokes) flow","Re < 5","Viscosity dominates and the flow stays attached.",1],[5,"Steady twin vortices","5 to 47","Two steady counter-rotating eddies sit in the wake.",20],[47,"Laminar vortex street","47 to 200","Alternating vortices form a Kármán vortex street.",100],[200,"3-D wake transition","200 to 300","The shed vortices become three-dimensional.",250],[300,"Subcritical","300 to 2×10⁵","The laminar boundary layer separates near 80°.",1e4],[2e5,"Drag crisis (critical)","2×10⁵ to 5×10⁵","The turbulent boundary layer delays separation and narrows the wake.",3e5],[5e5,"Supercritical","5×10⁵ to 3.5×10⁶","A turbulent boundary layer produces low drag.",1e6],[3.5e6,"Transcritical","above 3.5×10⁶","Regular shedding returns with turbulent flow.",8e6]];
 $("reglist").innerHTML=REG.map(r=>"<div><b>"+r[1]+"</b><small>Re "+r[2]+"</small><p>"+r[3]+"</p></div>").join("");
 $("reglist").onclick=e=>{const d=e.target.closest("#reglist > div");if(d){$("re").value=L(REG[[...d.parentNode.children].indexOf(d)][4]);update()}};
 function hl(){let k=0;REG.forEach((r,i)=>{if(Re>=r[0])k=i});[...$("reglist").children].forEach((d,i)=>d.classList.toggle("on",i==k))}
-function update(){
-Re=Math.pow(10,+$("re").value);hl();
-const e=Math.floor(L(Re)),m=(Re/Math.pow(10,e)).toFixed(1);
-$("reV").innerHTML=Re<10?Re.toFixed(2):Re<1e3?Re.toFixed(0):m+" × 10<sup>"+e+"</sup>";
-const sep=Re<5?180:interp(SEP,Re),crisis=ss(1.5e5,5e5,Re)*(1-.3*ss(2e6,1e7,Re));
-P={sep,crisis,ws:ss(4,40,Re),ww:lerp(1.1,.6,crisis),tb:ss(250,2000,Re)*(1-.6*crisis)};
-const [nm,ds]=regime(Re);
-$("regime").innerHTML="<b>"+nm+"</b><p>"+ds.replace("C_D","C<sub>D</sub>")+"</p>";
-const fl=$("fl").value,nu=fl=="w"?1.004e-6:1.516e-5,rho=fl=="w"?998:1.204,D=Math.max(.0001,+$("dia").value/100);
-const U=Re*nu/D,cd=interp(CD,Re),st=St(Re),f=st.s?st.s*U/D:0,F=.5*rho*U*U*D*cd;
-const g=x=>x>=1e4||(x<.01&&x>0)?x.toExponential(2):x.toPrecision(3);
-const stats=[["Drag coefficient C<sub>D</sub>",g(cd)],["Strouhal number St",st.s?(st.irr?"irregular (~"+st.s.toFixed(2)+")":st.s.toFixed(3)):"steady, no shedding"],
-["Separation angle",Re<5?"none":P.sep.toFixed(0)+"° from front"],["Shedding frequency",st.s?g(f)+" Hz":"–"],["Flow speed U",g(U)+" m/s"],["Drag per metre",g(F)+" N/m"]];
-$("stats").innerHTML=stats.map(s=>"<div class=stat><span>"+s[0]+"</span><b>"+s[1]+"</b></div>").join("");
-$("warn").textContent=(fl=="a"&&U/343>.3)||U>40?"At this speed and diameter the incompressible model or the setup is unrealistic. Try a larger diameter.":"";
-drawCharts()}
-function vort(){V.length=0;
-if(Re>=5&&Re<47){const l=Math.min(4.4,.11*Re),g=2.4*ss(5,15,Re);V.push({x:1.3+.45*l,y:.55,g:-g},{x:1.3+.45*l,y:-.55,g:g})}
-else if(Re>=47){const lam=1.7/St(Re).s,n=2*Math.ceil(9.5/lam),per=n*lam/2,G=3.2*(1-.3*P.tb);
-for(let k=0;k<n;k++){const x=1+((k*lam/2+.85*t)%per),env=ss(1,3,x)*(1-ss(7,10.5,x)),sg=k%2?1:-1;
-if(x<11)V.push({x,y:sg*.6*P.ww,g:-sg*G*env})}}}
-function vel(x,y){const r2=x*x+y*y,r4=r2*r2;let u=1-(x*x-y*y)/r4,v=-2*x*y/r4;
-if(P.ws>0){const m=P.ws*ss(.6,2,x)*Math.exp(-Math.pow(y/(P.ww*(1+.07*Math.max(0,x-1))),2));u*=1-.7*m}
-for(const w of V){const dx=x-w.x,dy=y-w.y,k=w.g/(6.2832*(dx*dx+dy*dy+.35));u-=k*dy;v+=k*dx}
-return[u,v]}
+function update(){Re=Math.pow(10,+$("re").value);hl();const e=Math.floor(L(Re)),m=(Re/Math.pow(10,e)).toFixed(1);$("reV").innerHTML=Re<10?Re.toFixed(2):Re<1e3?Re.toFixed(0):m+" × 10<sup>"+e+"</sup>";const sep=Re<5?180:interp(SEP,Re),crisis=ss(1.5e5,5e5,Re)*(1-.3*ss(2e6,1e7,Re));P={sep,crisis,ws:ss(4,40,Re),ww:lerp(1.1,.6,crisis),tb:ss(250,2000,Re)*(1-.6*crisis)};const[nm,ds]=regime(Re);$("regime").innerHTML="<b>"+nm+"</b><p>"+ds+"</p>";const fl=$("fl").value,nu=fl=="w"?1.004e-6:1.516e-5,rho=fl=="w"?998:1.204,D=Math.max(.0001,+$("dia").value/100);const U=Re*nu/D,cd=interp(CD,Re),st=St(Re),f=st.s?st.s*U/D:0,F=.5*rho*U*U*D*cd;const g=x=>x>=1e4||(x<.01&&x>0)?x.toExponential(2):x.toPrecision(3);const stats=[["Drag coefficient C<sub>D</sub>",g(cd)],["Strouhal number St",st.s?(st.irr?"irregular (~"+st.s.toFixed(2)+")":st.s.toFixed(3)):"steady, no shedding"],["Separation angle",Re<5?"none":P.sep.toFixed(0)+"° from front"],["Shedding frequency",st.s?g(f)+" Hz":"–"],["Flow speed U",g(U)+" m/s"],["Drag per metre",g(F)+" N/m"]];$("stats").innerHTML=stats.map(s=>"<div class=stat><span>"+s[0]+"</span><b>"+s[1]+"</b></div>").join("");$("warn").textContent=(fl=="a"&&U/343>.3)||U>40?"At this speed and diameter the incompressible model or setup is unrealistic. Try a larger diameter.":"";drawCharts()}
+function vort(){V.length=0;if(Re>=5&&Re<47){const l=Math.min(4.4,.11*Re),g=2.4*ss(5,15,Re);V.push({x:1.3+.45*l,y:.55,g:-g},{x:1.3+.45*l,y:-.55,g:g})}else if(Re>=47){const lam=1.7/St(Re).s,n=2*Math.ceil(9.5/lam),per=n*lam/2,G=3.2*(1-.3*P.tb);for(let k=0;k<n;k++){const x=1+((k*lam/2+.85*t)%per),env=ss(1,3,x)*(1-ss(7,10.5,x)),sg=k%2?1:-1;if(x<11)V.push({x,y:sg*.6*P.ww,g:-sg*G*env})}}}
+function vel(x,y){const r2=x*x+y*y,r4=r2*r2;let u=1-(x*x-y*y)/r4,v=-2*x*y/r4;if(P.ws>0){const m=P.ws*ss(.6,2,x)*Math.exp(-Math.pow(y/(P.ww*(1+.07*Math.max(0,x-1))),2));u*=1-.7*m}for(const w of V){const dx=x-w.x,dy=y-w.y,k=w.g/(6.2832*(dx*dx+dy*dy+.35));u-=k*dy;v+=k*dx}return[u,v]}
 function fit(){[flow,ov,cdC,cpC].forEach(c=>{c.width=Math.round(c.clientWidth*dpr);c.height=Math.round(c.clientHeight*dpr)});fx.fillStyle=BG;fx.fillRect(0,0,flow.width,flow.height);drawCharts()}
-function overlay(){const W=ov.width,H=ov.height,s=W/14,X=x=>(x+4)*s,Y=y=>H/2-y*s;ox.clearRect(0,0,W,H);
-ox.fillStyle="#dbe6ef";ox.strokeStyle="#7f93a5";ox.lineWidth=2*dpr;ox.beginPath();ox.arc(X(0),Y(0),s,0,7);ox.fill();ox.stroke();
-if(Re>=5){const th=P.sep*Math.PI/180,px=-Math.cos(th),py=Math.sin(th);ox.fillStyle="#ffb454";
-[1,-1].forEach(q=>{ox.beginPath();ox.arc(X(px),Y(q*py),5*dpr,0,7);ox.fill()});
-ox.font=12*dpr+"px system-ui";ox.fillStyle="#ffb454";ox.fillText("separation points",X(px)+8*dpr,Y(py)-8*dpr)}
-ox.fillStyle="#9fb0c0";ox.strokeStyle="#9fb0c0";ox.lineWidth=2*dpr;ox.beginPath();ox.moveTo(12*dpr,24*dpr);ox.lineTo(60*dpr,24*dpr);ox.lineTo(52*dpr,19*dpr);ox.moveTo(60*dpr,24*dpr);ox.lineTo(52*dpr,29*dpr);ox.stroke();
-ox.font=13*dpr+"px system-ui";ox.fillText("U",66*dpr,29*dpr)}
-function frame(){
-if(!paused){t+=DT;vort();const W=flow.width,H=flow.height,s=W/14;
-fx.fillStyle="rgba(11,22,32,.2)";fx.fillRect(0,0,W,H);fx.lineWidth=1.6*dpr;fx.lineCap="round";
-for(const p of pts){const[u,v]=vel(p.x,p.y);let nx=p.x+u*DT,ny=p.y+v*DT;
-if(nx>1&&Math.abs(ny)<P.ww*(1+.1*(nx-1))){nx+=(Math.random()-.5)*.05*P.tb;ny+=(Math.random()-.5)*.07*P.tb}
-if(nx>10||Math.abs(ny)>3.2||nx*nx+ny*ny<1){p.x=-4;p.y=(Math.random()-.5)*6;continue}
-fx.strokeStyle="hsl("+(215-170*clamp(Math.hypot(u,v)/2,0,1))+" 90% 62%)";
-fx.beginPath();fx.moveTo((p.x+4)*s,H/2-p.y*s);fx.lineTo((nx+4)*s,H/2-ny*s);fx.stroke();p.x=nx;p.y=ny}}
-overlay();requestAnimationFrame(frame)}
-function chartFrame(c){const x=c.getContext("2d"),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.fillStyle=BG;x.fillRect(0,0,W,H);
-const m={l:44*dpr,r:14*dpr,t:14*dpr,b:34*dpr};x.font=11*dpr+"px system-ui";return{x,W,H,m,pw:W-m.l-m.r,ph:H-m.t-m.b}}
+function overlay(){const W=ov.width,H=ov.height,s=W/14,X=x=>(x+4)*s,Y=y=>H/2-y*s;ox.clearRect(0,0,W,H);ox.fillStyle="#dbe6ef";ox.strokeStyle="#7f93a5";ox.lineWidth=2*dpr;ox.beginPath();ox.arc(X(0),Y(0),s,0,7);ox.fill();ox.stroke();if(Re>=5){const th=P.sep*Math.PI/180,px=-Math.cos(th),py=Math.sin(th);ox.fillStyle="#ffb454";[1,-1].forEach(q=>{ox.beginPath();ox.arc(X(px),Y(q*py),5*dpr,0,7);ox.fill()});ox.font=12*dpr+"px system-ui";ox.fillText("separation points",X(px)+8*dpr,Y(py)-8*dpr)}ox.fillStyle="#9fb0c0";ox.strokeStyle="#9fb0c0";ox.lineWidth=2*dpr;ox.beginPath();ox.moveTo(12*dpr,24*dpr);ox.lineTo(60*dpr,24*dpr);ox.lineTo(52*dpr,19*dpr);ox.moveTo(60*dpr,24*dpr);ox.lineTo(52*dpr,29*dpr);ox.stroke();ox.font=13*dpr+"px system-ui";ox.fillText("U",66*dpr,29*dpr)}
+function frame(){if(!paused){t+=DT;vort();const W=flow.width,H=flow.height,s=W/14;fx.fillStyle="rgba(11,22,32,.2)";fx.fillRect(0,0,W,H);fx.lineWidth=1.6*dpr;fx.lineCap="round";for(const p of pts){const[u,v]=vel(p.x,p.y);let nx=p.x+u*DT,ny=p.y+v*DT;if(nx>1&&Math.abs(ny)<P.ww*(1+.1*(nx-1))){nx+=(Math.random()-.5)*.05*P.tb;ny+=(Math.random()-.5)*.07*P.tb}if(nx>10||Math.abs(ny)>3.2||nx*nx+ny*ny<1){p.x=-4;p.y=(Math.random()-.5)*6;continue}fx.strokeStyle="hsl("+(215-170*clamp(Math.hypot(u,v)/2,0,1))+" 90% 62%)";fx.beginPath();fx.moveTo((p.x+4)*s,H/2-p.y*s);fx.lineTo((nx+4)*s,H/2-ny*s);fx.stroke();p.x=nx;p.y=ny}}overlay();requestAnimationFrame(frame)}
+function chartFrame(c){const x=c.getContext("2d"),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.fillStyle=BG;x.fillRect(0,0,W,H);const m={l:44*dpr,r:14*dpr,t:14*dpr,b:34*dpr};x.font=11*dpr+"px system-ui";return{x,W,H,m,pw:W-m.l-m.r,ph:H-m.t-m.b}}
 function axisLabels(f,xl,yl){f.x.fillStyle="#9fb0c0";f.x.textAlign="center";f.x.fillText(xl,f.m.l+f.pw/2,f.H-6*dpr);f.x.save();f.x.translate(12*dpr,f.m.t+f.ph/2);f.x.rotate(-Math.PI/2);f.x.fillText(yl,0,0);f.x.restore()}
 function line(x,a,b,c,d,col,w,dash){x.strokeStyle=col;x.lineWidth=w*dpr;x.setLineDash(dash||[]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])}
-function drawCharts(){
-let f=chartFrame(cdC),{x,m,pw,ph}=f;
-const X=r=>m.l+(L(r)+1)/8*pw,Y=c=>m.t+ph-(L(c)+1)/3*ph;
-x.textAlign="center";
-[.1,1,10,100,1e3,1e4,1e5,1e6,1e7].forEach((r,i)=>{line(x,X(r),m.t,X(r),m.t+ph,"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(["0.1","1","10","100","1k","10k","100k","1M","10M"][i],X(r),m.t+ph+14*dpr)});
-x.textAlign="right";[.1,1,10,100].forEach(c=>{line(x,m.l,Y(c),m.l+pw,Y(c),"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(c,m.l-6*dpr,Y(c)+4*dpr)});
-x.strokeStyle="#5ab0ff";x.lineWidth=2.2*dpr;x.beginPath();for(let i=0;i<=400;i++){const r=Math.pow(10,-1+8*i/400),c=interp(CD,r);i?x.lineTo(X(r),Y(c)):x.moveTo(X(r),Y(c))}x.stroke();
-const cd=interp(CD,Re);line(x,X(Re),m.t,X(Re),m.t+ph,"#ffb454",1,[4*dpr,4*dpr]);x.fillStyle="#ffb454";x.beginPath();x.arc(X(Re),Y(cd),6*dpr,0,7);x.fill();
-axisLabels(f,"Reynolds number","Drag coefficient CD");
-f=chartFrame(cpC);x=f.x;const m2=f.m,pw2=f.pw,ph2=f.ph;
-const X2=a=>m2.l+a/180*pw2,Y2=c=>m2.t+(1.2-c)/4.6*ph2;
-x.textAlign="center";[0,45,90,135,180].forEach(a=>{line(x,X2(a),m2.t,X2(a),m2.t+ph2,"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(a+"°",X2(a),m2.t+ph2+14*dpr)});
-x.textAlign="right";[1,0,-1,-2,-3].forEach(c=>{line(x,m2.l,Y2(c),m2.l+pw2,Y2(c),c==0?"rgba(255,255,255,.3)":"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(c,m2.l-6*dpr,Y2(c)+4*dpr)});
-x.strokeStyle="#9fb0c0";x.lineWidth=1.6*dpr;x.setLineDash([5*dpr,4*dpr]);x.beginPath();for(let a=0;a<=180;a+=2){const c=1-4*Math.pow(Math.sin(a*Math.PI/180),2);a?x.lineTo(X2(a),Y2(c)):x.moveTo(X2(a),Y2(c))}x.stroke();x.setLineDash([]);
-x.textAlign="left";x.fillStyle="#9fb0c0";x.fillText("- - ideal flow (no drag)",m2.l+8*dpr,m2.t+ph2-8*dpr);
-if(Re>=40){const c=P.crisis,thm=lerp(70,80,c),cmin=lerp(-1.3,-2.2,c),cpb=lerp(-1.2,-.45,c),sp=P.sep;
-const cp=a=>a<=thm?1-(1-cmin)*Math.pow(Math.sin(a/thm*Math.PI/2),2):a<=sp?lerp(cmin,cpb,ss(thm,sp,a)):cpb;
-x.strokeStyle="#ffb454";x.lineWidth=2.4*dpr;x.beginPath();for(let a=0;a<=180;a+=1){a?x.lineTo(X2(a),Y2(cp(a))):x.moveTo(X2(a),Y2(cp(a)))}x.stroke();
-line(x,X2(sp),m2.t,X2(sp),m2.t+ph2,"rgba(255,180,84,.5)",1,[3*dpr,3*dpr]);x.fillStyle="#ffb454";x.fillText("— real flow (schematic)",m2.l+8*dpr,m2.t+ph2-24*dpr)}
-else{x.fillStyle="#ffb454";x.textAlign="center";x.fillText("Real-flow curve shown for Re ≥ 40 (viscous regime below)",m2.l+pw2/2,m2.t+22*dpr)}
-axisLabels(f,"Angle from front stagnation point","Cp")}
-const presets=[[.5,"Creeping"],[20,"Twin vortices"],[100,"Vortex street"],[1e4,"Subcritical"],[3e5,"Drag crisis"],[1e6,"Supercritical"],[8e6,"Transcritical"]];
-$("chips").innerHTML=presets.map((p,i)=>"<button data-i="+i+">"+p[1]+"</button>").join("");
-$("chips").onclick=e=>{const i=e.target.dataset.i;if(i!=null){$("re").value=L(presets[i][0]);update()}};
-$("re").oninput=update;$("fl").onchange=update;$("dia").oninput=update;
-$("pp").onclick=()=>{paused=!paused;$("pp").textContent=paused?"Play":"Pause"};
-addEventListener("resize",fit);
-update();fit();frame();
+function drawCharts(){let f=chartFrame(cdC),x=f.x,m=f.m,pw=f.pw,ph=f.ph;const X=r=>m.l+(L(r)+1)/8*pw,Y=c=>m.t+ph-(L(c)+1)/3*ph;x.textAlign="center";[.1,1,10,100,1e3,1e4,1e5,1e6,1e7].forEach((r,i)=>{line(x,X(r),m.t,X(r),m.t+ph,"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(["0.1","1","10","100","1k","10k","100k","1M","10M"][i],X(r),m.t+ph+14*dpr)});x.textAlign="right";[.1,1,10,100].forEach(c=>{line(x,m.l,Y(c),m.l+pw,Y(c),"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(c,m.l-6*dpr,Y(c)+4*dpr)});x.strokeStyle="#5ab0ff";x.lineWidth=2.2*dpr;x.beginPath();for(let i=0;i<=400;i++){const r=Math.pow(10,-1+8*i/400),c=interp(CD,r);i?x.lineTo(X(r),Y(c)):x.moveTo(X(r),Y(c))}x.stroke();const cd=interp(CD,Re);line(x,X(Re),m.t,X(Re),m.t+ph,"#ffb454",1,[4*dpr,4*dpr]);x.fillStyle="#ffb454";x.beginPath();x.arc(X(Re),Y(cd),6*dpr,0,7);x.fill();axisLabels(f,"Reynolds number","Drag coefficient CD");f=chartFrame(cpC);x=f.x;const m2=f.m,pw2=f.pw,ph2=f.ph;const X2=a=>m2.l+a/180*pw2,Y2=c=>m2.t+(1.2-c)/4.6*ph2;x.textAlign="center";[0,45,90,135,180].forEach(a=>{line(x,X2(a),m2.t,X2(a),m2.t+ph2,"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(a+"°",X2(a),m2.t+ph2+14*dpr)});x.textAlign="right";[1,0,-1,-2,-3].forEach(c=>{line(x,m2.l,Y2(c),m2.l+pw2,Y2(c),c==0?"rgba(255,255,255,.3)":"rgba(255,255,255,.1)",1);x.fillStyle="#9fb0c0";x.fillText(c,m2.l-6*dpr,Y2(c)+4*dpr)});x.strokeStyle="#9fb0c0";x.lineWidth=1.6*dpr;x.setLineDash([5*dpr,4*dpr]);x.beginPath();for(let a=0;a<=180;a+=2){const c=1-4*Math.pow(Math.sin(a*Math.PI/180),2);a?x.lineTo(X2(a),Y2(c)):x.moveTo(X2(a),Y2(c))}x.stroke();x.textAlign="left";x.fillStyle="#9fb0c0";x.fillText("- - ideal flow (no drag)",m2.l+8*dpr,m2.t+ph2-8*dpr);if(Re>=40){const c=P.crisis,thm=lerp(70,80,c),cmin=lerp(-1.3,-2.2,c),cpb=lerp(-1.2,-.45,c),sp=P.sep;const cp=a=>a<=thm?1-(1-cmin)*Math.pow(Math.sin(a/thm*Math.PI/2),2):a<=sp?lerp(cmin,cpb,ss(thm,sp,a)):cpb;x.strokeStyle="#ffb454";x.lineWidth=2.4*dpr;x.beginPath();for(let a=0;a<=180;a+=1){a?x.lineTo(X2(a),Y2(cp(a))):x.moveTo(X2(a),Y2(cp(a)))}x.stroke();line(x,X2(sp),m2.t,X2(sp),m2.t+ph2,"rgba(255,180,84,.5)",1,[3*dpr,3*dpr]);x.fillStyle="#ffb454";x.fillText("— real flow (schematic)",m2.l+8*dpr,m2.t+ph2-24*dpr)}else{x.fillStyle="#ffb454";x.textAlign="center";x.fillText("Real-flow curve shown for Re ≥ 40",m2.l+pw2/2,m2.t+22*dpr)}axisLabels(f,"Angle from front stagnation point","Cp")}
+const presets=[[.5,"Creeping"],[20,"Twin vortices"],[100,"Vortex street"],[1e4,"Subcritical"],[3e5,"Drag crisis"],[1e6,"Supercritical"],[8e6,"Transcritical"]];$("chips").innerHTML=presets.map((p,i)=>"<button data-i="+i+">"+p[1]+"</button>").join("");$("chips").onclick=e=>{const i=e.target.dataset.i;if(i!=null){$("re").value=L(presets[i][0]);update()}};$("re").oninput=update;$("fl").onchange=update;$("dia").oninput=update;$("pp").onclick=()=>{paused=!paused;$("pp").textContent=paused?"Play":"Pause"};addEventListener("resize",fit);update();fit();frame();
 </script></body></html>
